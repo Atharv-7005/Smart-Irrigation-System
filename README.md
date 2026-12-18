@@ -2,11 +2,7 @@
 
 An ESP32-based Smart Agriculture and Automated Irrigation & Fertigation System designed to improve water management, monitor soil and environmental conditions, and support intelligent crop nutrient management through IoT.
 
-<p align="center">
-  <strong>IoT | Embedded Systems | ESP32 | Automation | Smart Farming</strong>
-</p>
 
----
 
 ## 📌 1. Project Overview
 
@@ -203,31 +199,7 @@ The firmware has been compiled in Arduino IDE. Physical hardware integration and
 - Develop advanced IoT dashboards and historical data analysis.
 - Perform field testing and system calibration.
 
-## 📁 12. Repository Structure
 
-```text
-Smart-Irrigation-System/
-│
-├── README.md
-├── .gitignore
-│
-├── Smart_Agriculture_EndToEnd.ino
-│
-├── documentation/
-│   └── CONFIGURATION_CHECKLIST.txt
-│
-└── future_modules/
-    ├── NPK_Modbus.md
-    └── Fertigation_Algorithm.md
-```
-
-## 👨‍💻 13. Development
-
-This project is currently under active development.
-
-The repository contains the ESP32 firmware foundation and supporting project documentation. Hardware integration, sensor calibration, and advanced fertigation features are planned for subsequent development stages.
-
----
 
 **Project:** Smart Agriculture and Automated Irrigation & Fertigation System  
 **Controller:** ESP32 DevKit V1  
