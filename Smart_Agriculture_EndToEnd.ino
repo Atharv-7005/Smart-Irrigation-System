@@ -4,16 +4,6 @@
   IDE: Arduino IDE 2.x
   Framework: Arduino-ESP32
 
-  IMPORTANT:
-  This is an integrated, safety-oriented controller foundation.
-  It is NOT a validated fertigation recipe or hardware-ready product.
-  NPK Modbus is deliberately disabled until the exact FST100-2006E
-  communication/register map is confirmed. Nutrient dosing is locked
-  out until fertilizer concentration, crop recipe, pump calibration,
-  mixing and independent safety interlocks are supplied and tested.
-
-  Never drive pumps/valves directly from ESP32 pins. Use rated drivers.
-  Hardware E-stop must independently interrupt actuator power.
 */
 
 #define ENABLE_BLYNK 0
