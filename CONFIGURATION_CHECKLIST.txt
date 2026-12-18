@@ -1,0 +1,58 @@
+CONFIGURATION CHECKLIST - MUST VERIFY BEFORE LIVE HARDWARE
+
+1) Board
+   - Confirm classic ESP32-WROOM-32 DevKit V1 pinout.
+   - Confirm no board-specific pin conflicts.
+
+2) Soil probe
+   - Measure ADC raw value in dry reference soil and fully wet reference soil.
+   - Replace SOIL_RAW_DRY and SOIL_RAW_WET.
+   - Verify output never exceeds ESP32 input voltage.
+
+3) Digital input polarity
+   - Verify RAIN_ACTIVE.
+   - Verify LEVEL_OK_ACTIVE for both float switches.
+   - Verify ESTOP_ACTIVE and wire E-stop as a normally-closed safety loop where
+     appropriate to the hardware design.
+   - Firmware E-stop is supplemental; hardware E-stop must cut actuator power.
+
+4) Flow sensor
+   - Calibrate FLOW_PULSES_PER_LITRE using a measured volume.
+   - Set IRRIGATION_TARGET_LITRES only if a calibrated target volume is required.
+   - Consider a no-flow fault and independent valve/pump protection in the next revision.
+
+5) NPK sensor FST100-2006E
+   Required from the exact manufacturer manual:
+   - Baud rate, parity, stop bits
+   - Modbus function code
+   - N/P/K register addresses
+   - Register width, signedness, scaling, byte order
+   - CRC and response timing
+   - Wiring pinout and supply/current requirements
+   Do not assume example/default communication values are correct.
+   Use a 3.3V-compatible RS485 transceiver or proper level shifting.
+
+6) Fertigation
+   Required before implementing dosing:
+   - Crop and growth stage
+   - Agronomist-approved target nutrient ranges/recipe
+   - Fertilizer product analysis and stock concentration
+   - Mixing tank working volume
+   - Each dosing pump's measured mL/min at actual head and voltage
+   - pH/EC operating limits and mixing validation
+   - Independent over-dose, dry-run and low-level interlocks
+   Soil NPK concentration alone is not a dosing command.
+
+7) Blynk
+   - Set ENABLE_BLYNK to 1 only after installing Blynk library and entering credentials.
+   - Configure V0/V1 manual water requests, V2 remote stop request.
+   - Configure V10-V22 telemetry as described in the sketch.
+   - Remote stop is not a physical emergency stop.
+
+8) Validation
+   - First compile with actuators disconnected.
+   - Test sensors and serial readings.
+   - Test driver outputs with safe dummy loads.
+   - Verify all fault cases and power-loss behavior.
+   - Only then perform supervised water-only tests.
+   - Nutrient dosing requires a separate validated commissioning procedure.
