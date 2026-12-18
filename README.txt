@@ -13,22 +13,7 @@ Arduino IDE setup:
 6. Do not connect actuators or upload to a live system until the electrical design,
    pin polarity, sensor calibration and physical E-stop have been checked.
 
-IMPLEMENTED IN THIS RELEASE:
-- Soil moisture ADC conversion with configurable dry/wet calibration.
-- DHT22 temperature and humidity acquisition.
-- Digital rain and tank-level inputs.
-- Flow pulse accumulation, L/min estimate and total litres.
-- AUTO/MANUAL water irrigation.
-- 30/35 percent hysteresis.
-- Maximum irrigation run-time and cooldown lockout.
-- Fail-safe actuator OFF behavior on detected critical faults.
-- Optional Blynk telemetry and manual water requests, disabled by default.
 
-
-This is not a fully validated end-to-end fertigation product. NPK and dosing are
-explicitly not active. Do not enable those features by changing macros until the
-manufacturer protocol, dosing chemistry, pump calibration and safety validation
-are complete.
 
 SAFETY:
 - Never connect pumps/valve directly to ESP32 GPIO.
