@@ -24,13 +24,6 @@ IMPLEMENTED IN THIS RELEASE:
 - Fail-safe actuator OFF behavior on detected critical faults.
 - Optional Blynk telemetry and manual water requests, disabled by default.
 
-NOT YET IMPLEMENTED / INTENTIONALLY LOCKED:
-- Actual FST100-2006E Modbus register polling.
-- Crop-specific nutrient target database and validated fertilizer recipes.
-- Calculated N/P/K/micronutrient dosing.
-- Calibrated nutrient pump timing/volume control.
-- Mixing validation using pH/EC and tank process measurements.
-- Production-ready cloud command authentication/permissions.
 
 This is not a fully validated end-to-end fertigation product. NPK and dosing are
 explicitly not active. Do not enable those features by changing macros until the
